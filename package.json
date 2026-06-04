@@ -1,0 +1,14 @@
+{
+  "name": "drift-website",
+  "version": "1.0.0",
+  "description": "Drift — AI writing tool marketing website built with Tailwind CSS",
+  "scripts": {
+    "build": "tailwindcss --input src/input.css --output dist/output.css --content './index.html'",
+    "dev":   "tailwindcss --input src/input.css --output dist/output.css --content './index.html' --watch",
+    "minify": "tailwindcss --input src/input.css --output dist/output.css --content './index.html' --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "tailwindcss": "^4.3.0"
+  }
+}

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Drift — Write at the Speed of Thought</title>
+
+  <!-- Google Fonts (only external dependency) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Compiled Tailwind CSS — no CDN required -->
+  <link rel="stylesheet" href="output.css"/>
+</head>
+
+<body class="bg-ink text-paper">
+
+  <!-- Grain texture overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+
+  <!-- ─────────────────────────────────────────────
+       NAVIGATION
+  ───────────────────────────────────────────── -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-ink/80 backdrop-blur-md transition-shadow duration-300">
+    <div class="container mx-auto px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-16" aria-label="Main navigation">
+
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-2 group">
+          <div class="w-7 h-7 rounded-md bg-ember flex items-center justify-center transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+            <svg class="w-4 h-4 text-paper" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 3.5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0z"/>
+            </svg>
+          </div>
+          <span class="font-serif text-lg tracking-tight">Drift</span>
+        </a>
+
+        <!-- Desktop nav links -->
+        <ul class="hidden md:flex items-center gap-8" role="list">
+          <li><a href="#features" class="text-sm text-mist hover:text-paper transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 rounded">Features</a></li>
+          <li><a href="#pricing"  class="text-sm text-mist hover:text-paper transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 rounded">Pricing</a></li>
+          <li><a href="#faq"      class="text-sm text-mist hover:text-paper transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 rounded">FAQ</a></li>
+          <li><a href="#"         class="text-sm text-mist hover:text-paper transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 rounded">Docs</a></li>
+        </ul>
+
+        <!-- CTA group -->
+        <div class="flex items-center gap-3">
+          <a href="#"
+             class="hidden sm:inline-flex text-sm text-mist hover:text-paper transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-smoke focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">
+            Sign in
+          </a>
+          <a href="#pricing" class="btn-primary text-sm px-4 py-2 rounded-lg shadow-none text-base" style="padding:0.5rem 1.25rem;font-size:0.875rem;border-radius:0.5rem;">
+            Get started
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="menu-btn"
+                class="md:hidden p-2 rounded-lg hover:bg-smoke text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50"
+                aria-label="Toggle menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu">
+          <!-- Hamburger icon -->
+          <svg class="icon-open w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <!-- Close icon -->
+          <svg class="icon-close hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-menu"
+         class="md:hidden hidden border-t border-white/5 bg-ash/95 backdrop-blur-md px-6 pb-6 pt-4"
+         role="dialog"
+         aria-label="Mobile navigation">
+      <ul class="flex flex-col gap-1 mb-5" role="list">
+        <li><a href="#features" class="block py-2.5 px-3 text-sm text-mist hover:text-paper hover:bg-smoke rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">Features</a></li>
+        <li><a href="#pricing"  class="block py-2.5 px-3 text-sm text-mist hover:text-paper hover:bg-smoke rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">Pricing</a></li>
+        <li><a href="#faq"      class="block py-2.5 px-3 text-sm text-mist hover:text-paper hover:bg-smoke rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">FAQ</a></li>
+        <li><a href="#"         class="block py-2.5 px-3 text-sm text-mist hover:text-paper hover:bg-smoke rounded-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">Docs</a></li>
+      </ul>
+      <a href="#pricing" class="btn-primary w-full justify-center text-sm" style="border-radius:0.75rem;padding:0.75rem 1.25rem;font-size:0.875rem;">
+        Get started — free
+      </a>
+    </div>
+  </header>
+
+
+  <!-- ─────────────────────────────────────────────
+       HERO
+  ───────────────────────────────────────────── -->
+  <section id="top" class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 lg:px-8 pt-16 overflow-hidden">
+
+    <!-- Background grid -->
+    <div class="absolute inset-0 z-0 opacity-[0.04]"
+         style="background-image: linear-gradient(rgba(247,244,239,1) 1px, transparent 1px), linear-gradient(90deg, rgba(247,244,239,1) 1px, transparent 1px); background-size: 48px 48px;"
+         aria-hidden="true">
+    </div>
+
+    <!-- Glow orb -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-ember/10 blur-[120px] pointer-events-none animate-[pulse_3s_ease-in-out_infinite]" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 bg-smoke border border-white/[0.08] text-xs font-medium text-mist rounded-full px-4 py-1.5 mb-8 animate-[fadeUp_0.6s_ease_both]">
+        <span class="w-1.5 h-1.5 rounded-full bg-ember animate-[pulse_2s_ease-in-out_infinite]" aria-hidden="true"></span>
+        Now in public beta — free for writers
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.03] tracking-tight mb-6 animate-[fadeUp_0.6s_ease_both] delay-100">
+        Write at the
+        <em class="not-italic text-ember">speed</em>
+        <br class="hidden sm:block"/>
+        of thought.
+      </h1>
+
+      <!-- Subheading -->
+      <p class="text-base sm:text-lg md:text-xl text-mist max-w-2xl mx-auto leading-relaxed mb-10 animate-[fadeUp_0.6s_ease_both] delay-200">
+        Drift is an AI writing companion that stays out of your way.
+        No prompts to engineer. No clunky interfaces. Just&nbsp;you, your ideas,
+        and a cursor that never runs dry.
+      </p>
+
+      <!-- CTA row -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-[fadeUp_0.6s_ease_both] delay-300">
+        <a href="#pricing" class="btn-primary w-full sm:w-auto">
+          Start writing free
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+          </svg>
+        </a>
+        <a href="#features" class="btn-ghost w-full sm:w-auto">
+          See how it works
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Hero editor mockup -->
+      <div class="animate-[fadeUp_0.6s_ease_both] delay-400 max-w-3xl mx-auto" role="img" aria-label="Drift editor interface preview">
+        <div class="relative rounded-2xl border border-white/[0.08] bg-ash overflow-hidden shadow-2xl shadow-black/60">
+
+          <!-- Window chrome -->
+          <div class="flex items-center gap-1.5 px-5 py-3.5 border-b border-white/[0.06] bg-smoke/60" aria-hidden="true">
+            <span class="w-3 h-3 rounded-full bg-red-500/60"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500/60"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500/60"></span>
+            <span class="ml-auto text-xs text-mist/50 font-mono">untitled — Drift</span>
+          </div>
+
+          <!-- Editor content -->
+          <div class="p-6 sm:p-10 text-left">
+            <div class="flex items-center gap-4 mb-6" aria-hidden="true">
+              <div class="flex-1 h-px bg-white/5"></div>
+              <span class="text-xs text-mist/40 font-mono uppercase tracking-widest">Chapter 1</span>
+              <div class="flex-1 h-px bg-white/5"></div>
+            </div>
+
+            <p class="font-serif text-xl sm:text-2xl leading-relaxed text-paper/80 mb-4">
+              The fog had settled over the harbour by the time Mira reached the pier. She hadn't expected to find him there — hadn't expected to find anyone, really.
+            </p>
+            <p class="font-serif text-xl sm:text-2xl leading-relaxed text-paper/80 mb-4">
+              But there he was, sitting at the end of the dock with his feet dangling over the black water, reading as if the whole world wasn't quietly
+              <span class="cursor-blink" aria-hidden="true"></span>
+            </p>
+
+            <!-- AI suggestion pill -->
+            <div class="mt-6 inline-flex items-center gap-3 bg-ember/10 border border-ember/20 rounded-xl px-4 py-2.5">
+              <span class="w-5 h-5 rounded-full bg-ember/80 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                <svg class="w-3 h-3 text-paper" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 1.5a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0V8h-5a.5.5 0 0 1 0-1h5V2a.5.5 0 0 1 .5-.5z"/>
+                </svg>
+              </span>
+              <p class="text-sm font-mono" aria-live="polite">
+                <span class="text-ember/90">Drift suggests: </span>
+                <span id="drift-suggestion" class="text-paper/60 transition-opacity duration-400">...ending — as if this were just an ordinary Thursday.</span>
+              </p>
+              <div class="flex items-center gap-1 ml-2">
+                <button class="text-xs bg-ember text-paper px-2 py-0.5 rounded-md hover:bg-orange-400 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ember">Accept</button>
+                <button class="text-xs text-mist hover:text-paper px-2 py-0.5 rounded-md hover:bg-smoke transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/20">Skip</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       MARQUEE
+  ───────────────────────────────────────────── -->
+  <div class="border-y border-white/[0.06] py-5 overflow-hidden bg-ash/40" aria-hidden="true">
+    <div id="marquee-track" class="flex gap-16 whitespace-nowrap animate-[marquee_28s_linear_infinite]" style="width:max-content;">
+      <!-- Populated by JS (initMarquee) -->
+    </div>
+    <!-- Template — hidden, cloned by JS -->
+    <template id="marquee-items">
+      <span class="font-serif italic text-mist text-sm">Fiction writers</span>
+      <span class="text-ember/40">✦</span>
+      <span class="font-serif italic text-mist text-sm">Copywriters</span>
+      <span class="text-ember/40">✦</span>
+      <span class="font-serif italic text-mist text-sm">Journalists</span>
+      <span class="text-ember/40">✦</span>
+      <span class="font-serif italic text-mist text-sm">Screenwriters</span>
+      <span class="text-ember/40">✦</span>
+      <span class="font-serif italic text-mist text-sm">Bloggers</span>
+      <span class="text-ember/40">✦</span>
+      <span class="font-serif italic text-mist text-sm">Technical writers</span>
+      <span class="text-ember/40">✦</span>
+      <span class="font-serif italic text-mist text-sm">Game designers</span>
+      <span class="text-ember/40">✦</span>
+      <span class="font-serif italic text-mist text-sm">Academics</span>
+      <span class="text-ember/40">✦</span>
+    </template>
+  </div>
+
+
+  <!-- ─────────────────────────────────────────────
+       FEATURES
+  ───────────────────────────────────────────── -->
+  <section id="features" class="py-24 sm:py-32 px-6 lg:px-8">
+    <div class="container mx-auto max-w-6xl">
+
+      <div class="max-w-2xl mb-16 sm:mb-20">
+        <p class="text-xs font-medium text-ember tracking-widest uppercase mb-4">Features</p>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl leading-tight mb-5">
+          Built for the way writers actually work.
+        </h2>
+        <p class="text-mist text-lg leading-relaxed">
+          Every feature starts with one question: does this help someone write better?
+        </p>
+      </div>
+
+      <!-- 3-column grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 rounded-2xl overflow-hidden border border-white/5">
+
+        <!-- Feature 1 -->
+        <article class="feature-card group bg-ash p-8 sm:p-10 transition-all duration-300 cursor-default">
+          <div class="w-11 h-11 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center mb-7 group-hover:bg-ember/20 transition-colors duration-300">
+            <svg class="w-5 h-5 text-ember" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl mb-3 group-hover:text-ember transition-colors duration-300">Ghost Mode</h3>
+          <p class="text-mist text-sm sm:text-base leading-relaxed">
+            Drift watches your writing rhythm and only surfaces suggestions when you pause — never mid-sentence. It learns when to speak and when to disappear.
+          </p>
+          <div class="mt-6 pt-6 border-t border-white/5">
+            <span class="text-xs text-ember/70 font-medium uppercase tracking-wider">AI Context Engine</span>
+          </div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="feature-card group bg-ash p-8 sm:p-10 transition-all duration-300 cursor-default">
+          <div class="w-11 h-11 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center mb-7 group-hover:bg-ember/20 transition-colors duration-300">
+            <svg class="w-5 h-5 text-ember" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl mb-3 group-hover:text-ember transition-colors duration-300">Voice Matching</h3>
+          <p class="text-mist text-sm sm:text-base leading-relaxed">
+            Feed Drift three paragraphs of your existing work and it calibrates to your style. Suggestions sound like you wrote them.
+          </p>
+          <div class="mt-6 pt-6 border-t border-white/5">
+            <span class="text-xs text-ember/70 font-medium uppercase tracking-wider">Style Analysis</span>
+          </div>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="feature-card group bg-ash p-8 sm:p-10 transition-all duration-300 cursor-default">
+          <div class="w-11 h-11 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center mb-7 group-hover:bg-ember/20 transition-colors duration-300">
+            <svg class="w-5 h-5 text-ember" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl mb-3 group-hover:text-ember transition-colors duration-300">Flow Stats</h3>
+          <p class="text-mist text-sm sm:text-base leading-relaxed">
+            Understand your writing patterns with session analytics. Peak hours, WPM trends, and focus scores help you work smarter.
+          </p>
+          <div class="mt-6 pt-6 border-t border-white/5">
+            <span class="text-xs text-ember/70 font-medium uppercase tracking-wider">Writing Analytics</span>
+          </div>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="feature-card group bg-ash p-8 sm:p-10 transition-all duration-300 cursor-default">
+          <div class="w-11 h-11 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center mb-7 group-hover:bg-ember/20 transition-colors duration-300">
+            <svg class="w-5 h-5 text-ember" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl mb-3 group-hover:text-ember transition-colors duration-300">Offline First</h3>
+          <p class="text-mist text-sm sm:text-base leading-relaxed">
+            Works without internet. Documents stored locally, encrypted. AI features sync when you reconnect — your words are always yours.
+          </p>
+          <div class="mt-6 pt-6 border-t border-white/5">
+            <span class="text-xs text-ember/70 font-medium uppercase tracking-wider">Local Storage</span>
+          </div>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="feature-card group bg-ash p-8 sm:p-10 transition-all duration-300 cursor-default">
+          <div class="w-11 h-11 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center mb-7 group-hover:bg-ember/20 transition-colors duration-300">
+            <svg class="w-5 h-5 text-ember" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl mb-3 group-hover:text-ember transition-colors duration-300">Smart Outline</h3>
+          <p class="text-mist text-sm sm:text-base leading-relaxed">
+            Describe your idea in a sentence and Drift builds a structural outline you can refine. The structure guides, never limits.
+          </p>
+          <div class="mt-6 pt-6 border-t border-white/5">
+            <span class="text-xs text-ember/70 font-medium uppercase tracking-wider">Project Planning</span>
+          </div>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="feature-card group bg-ash p-8 sm:p-10 transition-all duration-300 cursor-default">
+          <div class="w-11 h-11 rounded-xl bg-ember/10 border border-ember/20 flex items-center justify-center mb-7 group-hover:bg-ember/20 transition-colors duration-300">
+            <svg class="w-5 h-5 text-ember" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl mb-3 group-hover:text-ember transition-colors duration-300">Instant Export</h3>
+          <p class="text-mist text-sm sm:text-base leading-relaxed">
+            Export to PDF, EPUB, Markdown, or Notion with one click. Formatted for submission, publishing, or sharing.
+          </p>
+          <div class="mt-6 pt-6 border-t border-white/5">
+            <span class="text-xs text-ember/70 font-medium uppercase tracking-wider">Multi-format Export</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       TESTIMONIALS
+  ───────────────────────────────────────────── -->
+  <section class="py-20 px-6 lg:px-8 bg-ash/40 border-y border-white/5" aria-label="Testimonials">
+    <div class="container mx-auto max-w-6xl">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <blockquote class="testimonial-card bg-smoke rounded-2xl p-7 border border-white/5 hover:border-ember/20 transition-colors duration-300">
+          <div class="flex gap-1 mb-5" aria-label="5 out of 5 stars">
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif italic text-lg leading-relaxed text-paper/80 mb-5">
+            "Ghost Mode is the only AI feature that has never once broken my flow. It knows when I'm thinking."
+          </p>
+          <footer class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-ember/20 border border-ember/30 flex items-center justify-center text-xs font-medium text-ember" aria-hidden="true">LK</div>
+            <div>
+              <cite class="not-italic text-sm font-medium text-paper block">Laila Karim</cite>
+              <span class="text-xs text-mist">Author, The Paper Cities</span>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card bg-smoke rounded-2xl p-7 border border-white/5 hover:border-ember/20 transition-colors duration-300">
+          <div class="flex gap-1 mb-5" aria-label="5 out of 5 stars">
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif italic text-lg leading-relaxed text-paper/80 mb-5">
+            "I fed it my last three essays and the Voice Matching was uncanny. Suggestions felt like something I might actually write."
+          </p>
+          <footer class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-ember/20 border border-ember/30 flex items-center justify-center text-xs font-medium text-ember" aria-hidden="true">DO</div>
+            <div>
+              <cite class="not-italic text-sm font-medium text-paper block">Daniel Osei</cite>
+              <span class="text-xs text-mist">Senior Editor, The Atlantic</span>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testimonial-card bg-smoke rounded-2xl p-7 border border-white/5 hover:border-ember/20 transition-colors duration-300">
+          <div class="flex gap-1 mb-5" aria-label="5 out of 5 stars">
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-ember" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif italic text-lg leading-relaxed text-paper/80 mb-5">
+            "I've tried every writing tool out there. Drift is the first one that made me feel like I was writing more — not less."
+          </p>
+          <footer class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-ember/20 border border-ember/30 flex items-center justify-center text-xs font-medium text-ember" aria-hidden="true">PM</div>
+            <div>
+              <cite class="not-italic text-sm font-medium text-paper block">Priya Mehta</cite>
+              <span class="text-xs text-mist">Screenwriter, Netflix</span>
+            </div>
+          </footer>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       PRICING
+  ───────────────────────────────────────────── -->
+  <section id="pricing" class="py-24 sm:py-32 px-6 lg:px-8">
+    <div class="container mx-auto max-w-5xl">
+
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-medium text-ember tracking-widest uppercase mb-4">Pricing</p>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl leading-tight mb-5">Simple, honest pricing.</h2>
+        <p class="text-mist text-lg leading-relaxed">Start free. Upgrade when you're ready. No surprise charges.</p>
+
+        <!-- Period toggle -->
+        <div class="inline-flex items-center gap-1 mt-8 bg-smoke rounded-xl p-1 border border-white/5" role="group" aria-label="Billing period">
+          <button id="monthly-btn"
+                  class="px-5 py-2 text-sm font-medium rounded-lg bg-ash text-paper transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">
+            Monthly
+          </button>
+          <button id="yearly-btn"
+                  class="px-5 py-2 text-sm font-medium rounded-lg text-mist hover:text-paper transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">
+            Yearly
+            <span class="ml-1.5 text-xs bg-ember/20 text-ember px-1.5 py-0.5 rounded-md">–20%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+
+        <!-- Starter -->
+        <div class="pricing-card bg-ash rounded-2xl p-8 border border-white/[0.08] hover:border-white/[0.15] transition-all duration-300">
+          <div class="mb-8">
+            <h3 class="text-lg font-medium text-paper mb-1">Starter</h3>
+            <p class="text-sm text-mist mb-6">For curious writers</p>
+            <div class="flex items-end gap-1">
+              <span class="font-serif text-5xl">$0</span>
+              <span class="text-mist text-sm mb-2">/forever</span>
+            </div>
+          </div>
+          <a href="#" class="btn-ghost w-full justify-center mb-8" style="border-radius:0.75rem;padding:0.75rem 1.25rem;font-size:0.875rem;">
+            Get started free
+          </a>
+          <ul class="space-y-3.5" aria-label="Starter plan features">
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>1 active project</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>50 AI suggestions/day</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Ghost Mode</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Markdown export</li>
+            <li class="flex items-start gap-3 text-sm text-mist/40"><svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>Voice Matching</li>
+            <li class="flex items-start gap-3 text-sm text-mist/40"><svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>Flow Analytics</li>
+          </ul>
+        </div>
+
+        <!-- Pro (popular) -->
+        <div class="pricing-card plan-popular bg-ash rounded-2xl p-8 border border-ember/40 relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+            <span class="bg-ember text-paper text-xs font-medium px-4 py-1 rounded-full whitespace-nowrap">Most popular</span>
+          </div>
+          <div class="mb-8">
+            <h3 class="text-lg font-medium text-paper mb-1">Pro</h3>
+            <p class="text-sm text-mist mb-6">For serious writers</p>
+            <div class="flex items-end gap-1">
+              <span class="font-serif text-5xl" data-monthly="$12" data-yearly="$10">$12</span>
+              <span class="text-mist text-sm mb-2" data-period-label>/month</span>
+            </div>
+          </div>
+          <a href="#" class="btn-primary w-full justify-center mb-8" style="border-radius:0.75rem;padding:0.75rem 1.25rem;font-size:0.875rem;">
+            Start 14-day free trial
+          </a>
+          <ul class="space-y-3.5" aria-label="Pro plan features">
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Unlimited projects</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Unlimited AI suggestions</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Ghost Mode + Voice Matching</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Flow Analytics</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>PDF, EPUB, Notion export</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Priority support</li>
+          </ul>
+        </div>
+
+        <!-- Studio -->
+        <div class="pricing-card bg-ash rounded-2xl p-8 border border-white/[0.08] hover:border-white/[0.15] transition-all duration-300">
+          <div class="mb-8">
+            <h3 class="text-lg font-medium text-paper mb-1">Studio</h3>
+            <p class="text-sm text-mist mb-6">For teams &amp; agencies</p>
+            <div class="flex items-end gap-1">
+              <span class="font-serif text-5xl" data-monthly="$38" data-yearly="$30">$38</span>
+              <span class="text-mist text-sm mb-2" data-period-label>/month</span>
+            </div>
+          </div>
+          <a href="#" class="btn-ghost w-full justify-center mb-8" style="border-radius:0.75rem;padding:0.75rem 1.25rem;font-size:0.875rem;">
+            Contact sales
+          </a>
+          <ul class="space-y-3.5" aria-label="Studio plan features">
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Everything in Pro</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Up to 10 team members</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Shared brand voice profiles</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>API access</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Dedicated account manager</li>
+            <li class="flex items-start gap-3 text-sm text-mist"><svg class="w-4 h-4 text-ember mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>SSO &amp; audit logs</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       FAQ
+  ───────────────────────────────────────────── -->
+  <section id="faq" class="py-24 px-6 lg:px-8 bg-ash/30 border-t border-white/5">
+    <div class="container mx-auto max-w-3xl">
+      <div class="text-center mb-14">
+        <p class="text-xs font-medium text-ember tracking-widest uppercase mb-4">FAQ</p>
+        <h2 class="font-serif text-4xl sm:text-5xl leading-tight">Common questions.</h2>
+      </div>
+
+      <div class="space-y-2">
+
+        <details class="group bg-ash rounded-xl border border-white/5 hover:border-white/10 transition-colors overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 focus-visible:ring-inset">
+            <span class="font-medium text-paper">Is Drift really free to start?</span>
+            <svg class="w-4 h-4 text-mist group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-mist text-sm leading-relaxed border-t border-white/5 pt-4">
+            Yes. The Starter plan is free forever with no credit card required. You get 50 AI suggestions per day and one active project — enough to test whether Drift works for you before spending a cent.
+          </div>
+        </details>
+
+        <details class="group bg-ash rounded-xl border border-white/5 hover:border-white/10 transition-colors overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 focus-visible:ring-inset">
+            <span class="font-medium text-paper">Does Drift train on my writing?</span>
+            <svg class="w-4 h-4 text-mist group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-mist text-sm leading-relaxed border-t border-white/5 pt-4">
+            Never. Your documents are yours. Voice Matching uses your writing to personalise suggestions within your session only — nothing is stored on our servers after you close the document.
+          </div>
+        </details>
+
+        <details class="group bg-ash rounded-xl border border-white/5 hover:border-white/10 transition-colors overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 focus-visible:ring-inset">
+            <span class="font-medium text-paper">Can I cancel my subscription anytime?</span>
+            <svg class="w-4 h-4 text-mist group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-mist text-sm leading-relaxed border-t border-white/5 pt-4">
+            Yes, anytime. You keep Pro access until the end of your billing period, then revert to Starter. Your documents are always accessible regardless of plan.
+          </div>
+        </details>
+
+        <details class="group bg-ash rounded-xl border border-white/5 hover:border-white/10 transition-colors overflow-hidden">
+          <summary class="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50 focus-visible:ring-inset">
+            <span class="font-medium text-paper">Is there a mobile app?</span>
+            <svg class="w-4 h-4 text-mist group-open:rotate-180 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          </summary>
+          <div class="px-6 pb-5 text-mist text-sm leading-relaxed border-t border-white/5 pt-4">
+            An iOS app is in closed beta. For now, Drift is fully responsive on mobile browsers — many writers use it on iPad daily with great results.
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       CTA BANNER
+  ───────────────────────────────────────────── -->
+  <section class="py-24 sm:py-32 px-6 lg:px-8">
+    <div class="container mx-auto max-w-4xl text-center">
+      <div class="relative rounded-3xl bg-smoke border border-white/[0.08] p-12 sm:p-16 overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+          <div class="w-96 h-96 rounded-full bg-ember/[0.08] blur-[80px]"></div>
+        </div>
+        <div class="relative z-10">
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl leading-tight mb-6">
+            Your next great piece<br/>starts <em class="not-italic text-ember">right now.</em>
+          </h2>
+          <p class="text-mist text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+            Join thousands of writers who use Drift to push past blank pages and ship the work that matters.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#pricing" class="btn-primary w-full sm:w-auto">
+              Start writing — it's free
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </a>
+            <span class="text-sm text-mist">No credit card required</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ─────────────────────────────────────────────
+       FOOTER
+  ───────────────────────────────────────────── -->
+  <footer class="border-t border-white/5 bg-ash/60">
+    <div class="container mx-auto px-6 lg:px-8 py-14">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <a href="#top" class="flex items-center gap-2 mb-4 group w-fit">
+            <div class="w-7 h-7 rounded-md bg-ember flex items-center justify-center transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+              <svg class="w-4 h-4 text-paper" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 3.5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0z"/>
+              </svg>
+            </div>
+            <span class="font-serif text-lg tracking-tight">Drift</span>
+          </a>
+          <p class="text-sm text-mist leading-relaxed max-w-xs mb-6">
+            An AI writing companion that helps you write more — and better — without getting in the way.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#" aria-label="Drift on X (Twitter)"
+               class="w-9 h-9 rounded-lg bg-smoke border border-white/5 flex items-center justify-center text-mist hover:text-paper hover:border-white/15 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" aria-label="Drift on GitHub"
+               class="w-9 h-9 rounded-lg bg-smoke border border-white/5 flex items-center justify-center text-mist hover:text-paper hover:border-white/15 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/50">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="text-xs font-medium text-paper tracking-widest uppercase mb-5">Product</h4>
+          <ul class="space-y-3" role="list">
+            <li><a href="#features" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Features</a></li>
+            <li><a href="#pricing"  class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Pricing</a></li>
+            <li><a href="#"         class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Changelog</a></li>
+            <li><a href="#"         class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-medium text-paper tracking-widest uppercase mb-5">Resources</h4>
+          <ul class="space-y-3" role="list">
+            <li><a href="#" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Documentation</a></li>
+            <li><a href="#" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">API Reference</a></li>
+            <li><a href="#" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Blog</a></li>
+            <li><a href="#faq" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-medium text-paper tracking-widest uppercase mb-5">Company</h4>
+          <ul class="space-y-3" role="list">
+            <li><a href="#" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">About</a></li>
+            <li><a href="#" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Careers</a></li>
+            <li><a href="#" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Privacy</a></li>
+            <li><a href="#" class="text-sm text-mist hover:text-paper transition-colors focus-visible:outline-none focus-visible:underline">Terms</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5">
+        <p class="text-xs text-mist">© 2024 Drift Technologies, Inc. All rights reserved.</p>
+        <p class="text-xs text-mist">Made for writers, by writers.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Separated JavaScript — no inline scripts -->
+  <script src="js/drift.js"></script>
+
+</body>
+</html>
